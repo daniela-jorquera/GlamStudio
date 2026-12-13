@@ -1,0 +1,10 @@
+# Compilación y dependencias
+target/
+*.class
+*.jar
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.DS_Store
