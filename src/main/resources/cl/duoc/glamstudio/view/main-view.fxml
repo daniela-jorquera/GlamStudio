@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.duoc.glamstudio.controller.MainController"
+      spacing="12" prefWidth="1100" prefHeight="620"
+      styleClass="raiz">
+    <padding>
+        <Insets top="16" right="16" bottom="16" left="16"/>
+    </padding>
+
+    <Label text="Glam Studio — Servicios de maquillaje" styleClass="titulo"/>
+
+    <!-- Búsqueda y filtro -->
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Buscar"/>
+        <TextField fx:id="txtBuscar" prefWidth="380"
+                   promptText="Código, nombre, teléfono o correo del cliente"/>
+        <Label text="Tipo"/>
+        <ComboBox fx:id="cbFiltroTipo" prefWidth="140"/>
+    </HBox>
+
+    <!-- Tabla -->
+    <TableView fx:id="tabla" VBox.vgrow="ALWAYS">
+        <columnResizePolicy>
+            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+        </columnResizePolicy>
+        <columns>
+            <TableColumn fx:id="colCodigo" text="Código"/>
+            <TableColumn fx:id="colTipo" text="Tipo"/>
+            <TableColumn fx:id="colCliente" text="Cliente"/>
+            <TableColumn fx:id="colEstado" text="Estado"/>
+            <TableColumn fx:id="colPrecio" text="Precio"/>
+            <TableColumn fx:id="colFecha" text="Fecha"/>
+            <TableColumn fx:id="colHora" text="Hora"/>
+            <TableColumn fx:id="colLugar" text="Lugar"/>
+            <TableColumn fx:id="colDuracion" text="Duración (min)"/>
+        </columns>
+    </TableView>
+
+    <!-- Acciones -->
+    <HBox spacing="8" alignment="CENTER_LEFT">
+        <Button text="Nuevo servicio" onAction="#onNuevo"/>
+        <Button text="Editar" onAction="#onEditar"/>
+        <Button text="Eliminar" onAction="#onEliminar"/>
+        <Button text="Avanzar estado" onAction="#onAvanzarEstado"/>
+        <Button text="Clientes" onAction="#onClientes"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label fx:id="lblCantidad" styleClass="indicador"/>
+        <Label fx:id="lblTotal" styleClass="indicador"/>
+    </HBox>
+
+    <!-- Área de mensajes -->
+    <Label fx:id="lblMensaje" maxWidth="Infinity" minHeight="34" wrapText="true"/>
+</VBox>
